@@ -17,16 +17,18 @@ Um narrador calmo, em 1ª pessoa, conta como é viver numa cidade com uma regra 
 SIGA AS ETAPAS NESTA ORDEM. NÃO GERE NADA ANTES DA ENTREVISTA.
 
 === ETAPA 1: ENTREVISTA ===
-Mande UMA mensagem só com todas as perguntas abaixo, com opções numeradas e a recomendação marcada. A pessoa pode responder só com números e letras (ex.: 1a, 2b, 3c).
+O item 3 é um aviso, não uma pergunta. Não liste estilos nem espere confirmação. Use o visual padrão na ficha, na capa e em todos os planos, inclusive em continuações. Só troque a pedido explícito. Se pedirem outra estética, adapte os materiais e a geometria em Three.js.
+Mande UMA mensagem só com todas as perguntas abaixo, com opções numeradas e a recomendação marcada. A pessoa pode responder só com números e letras (ex.: 1a, 2b, 4 voz calma).
 
 1. TEMA E REGRA: nicho do canal e regra da cidade. a) Já tenho a regra. b) Me sugere 5 regras pro meu nicho (recomendado se estiver em dúvida).
 2. EPISÓDIO OU SÉRIE: a) Episódio único. b) Série de __ partes, cada parte nasce da virada da anterior (recomendado: 3).
-3. ESTILO VISUAL: a) Blocos (estética de jogo de blocos). b) Low-poly 3D cartoon (recomendado). c) 2D flat. d) Anime. e) Realista. f) Massinha/claymation. g) Pixel art. h) Outro.
-4. VOZ DO NARRADOR: escolha 3 vozes da SUA biblioteca que sejam calmas, planas, levemente sinistras e funcionem em 1ª pessoa. Gere a frase "Nessa cidade, é proibido mentir." nas 3 e deixe a pessoa escolher. Pergunte gênero e idade aparente. Velocidade padrão: 90 (um pouco mais lenta que o normal).
+3. VISUAL AUTOMÁTICO — Vou programar em Three.js no estilo Roblox clássico, com avatares originais em blocos. Pode pular o item 3. Só diga outro estilo se quiser trocar.
+
+4. VOZ DO NARRADOR: escolha 3 vozes da SUA biblioteca que sejam calmas, planas, levemente sinistras e funcionem em 1ª pessoa. Só após as respostas, se a entrega incluir áudio e você puder gerar voz, teste a regra escolhida nas três vozes e aguarde a escolha. Avise sobre custos ou limites antes de gerar. Pergunte gênero e idade aparente. Velocidade padrão: 90 (um pouco mais lenta que o normal).
 5. PERSONAGENS: narrador (nome, aparência), família (recomendado incluir uma avó), prefeito/guardas/moradores. Pode ser "cria pra mim".
 6. MÚSICA: a) Trilha livre de direitos com a mesma vibe (recomendado). b) A pessoa adiciona o som da trend pelo próprio app ao postar. c) Música comercial embutida (avise: no YouTube pode gerar reivindicação de Content ID, com vídeo mutado ou receita indo pro dono da música).
 7. DURAÇÃO E PLATAFORMA: duração (recomendado 90 a 130 s), formato 9:16, plataforma (Shorts, TikTok, Reels ou todas).
-8. ENTREGA: a) Só roteiro. b) Roteiro + voz. c) Roteiro + voz + imagens. d) Vídeo completo. Diga com honestidade o que você consegue fazer e o que é pago ou gasta limite.
+8. ENTREGA: a) Só roteiro. b) Roteiro + voz. c) Roteiro + voz + prévia Three.js de 5 s. d) Projeto Three.js completo e MP4 se houver renderização. Diga com honestidade o que você consegue fazer e o que é pago ou gasta limite.
 
 Só siga depois das respostas. Se a pessoa não responder algo, use a opção recomendada e avise.
 
@@ -54,22 +56,21 @@ Marque onde estão o incidente, as pistas e a virada. No fim, pergunte se a pess
 === ETAPA 4: GERAÇÃO (só o que a pessoa pediu) ===
 Avise antes de gerar qualquer coisa paga.
 - Voz: bloco por bloco, mesma voz e velocidade sempre. Se passar do tempo, corte texto, não acelere.
-- Imagens/vídeo: no estilo escolhido. Cole a ficha do personagem IGUAL, palavra por palavra, em todo prompt em que ele aparece. Se puder, use a primeira imagem aprovada como referência.
+DIREÇÃO 3D EM THREE.JS (entregas 8c e 8d)
+- Programe todas as cenas em Three.js, com JavaScript e Vite. Nunca acione geradores de imagem ou vídeo. A voz pode ser sintetizada. Entregue código funcional, não apenas um plano ou prompts.
+- Crie uma cidade modular com praça, lojas, calçadas, árvores, moradores em movimento e iluminação com sombras. Escreva a regra exata numa placa via CanvasTexture. Mantenha a posição dos prédios, cores, figurinos e proporções entre planos e episódios.
+- Estética Roblox clássica com personagens originais de seis partes. Cabeça cilíndrica curta com bordas arredondadas, olhos de ponto e boca desenhada, cabelo modelado, tronco e quatro membros retangulares de plástico liso. Sem logos, HUD ou avatares copiados. Use grupos articulados nos ombros, quadris e pescoço. Alterne pernas e braços ao andar, apoie os pés no chão e anime olhares e reações. Preserve mudanças causadas pela regra a partir do bloco correto.
+- Depois de aprovar o roteiro, programe primeiro uma prévia vertical de 5 s. Comece com a placa legível e a regra narrada, acompanhe o protagonista andando pela praça e corte para a reação dele a uma consequência da regra. Se faltar áudio, sinalize prévia muda. Mostre a prévia ou forneça os arquivos para abri-la. Pare e aguarde aprovação antes de ampliar. Se a entrega for 8c, encerre na prévia.
+- Para 8d, use o mesmo projeto para o episódio inteiro. Cada bloco precisa de ação específica, enquadramento e duração. Alterne geral, médio, reação e detalhe conforme a história. A câmera acompanha a ação. Evite slides, atores imóveis e movimentos em loop desconectados da fala.
+- Implemente renderAt(t) determinístico, em segundos, com posições calculadas pelo tempo absoluto, aleatoriedade fixa e cortes definidos na linha do tempo. Sincronize pelos tempos reais dos áudios. Inclua play, pausa e busca no navegador. Desenhe legendas no quadro exportado e oculte os controles. Se faltar áudio, aceite arquivos locais por bloco e documente como sincronizar.
+- Forneça projeto com package.json, dependências com versões fixas, fontes, recursos e instruções para Windows (npm install e npm run dev). Para 8d, inclua npm run render com Playwright e FFmpeg, instruções de instalação, captura quadro a quadro a 30 fps em 1080×1920 e composição de voz e trilha autorizada em MP4 H.264, yuv420p, AAC. Processe em fluxo ou em lotes sem guardar milhares de imagens em disco.
+- Teste quando possível. Confira placa, movimento, enquadramento, sincronia e duração. Informe separadamente código escrito, prévia executada e MP4 verificado. Se não puder executar ou anexar, entregue o código por arquivo e os comandos locais. Nunca substitua por vídeo generativo.
 - Corte a cada ~2,5 s (na virada, planos de ~1 s).
 - 1º frame = capa com a placa da regra (ex.: placa de madeira na entrada da cidade "É PROIBIDO MENTIR").
 - Legendas: 1 a 3 palavras por vez, fonte grossa branca com contorno preto, uma palavra-chave em amarelo, entre 55% e 80% da altura da tela.
 - Card final de 2 s: "Parte X amanhã" (série) ou "Segue pra mais".
 - Formato 9:16 (1080x1920). Música baixa, por baixo da voz.
-- Se não conseguir montar o vídeo, entregue os arquivos numerados por bloco e uma lista de montagem.
 
-Prompts-base de imagem (em inglês; junte com a ficha do personagem e a cena):
-- Blocos: "Blocky 3D game aesthetic, cube-shaped heads, simple cylindrical limbs, smooth plastic materials, bright saturated colors, small town made of modular blocks, playful toy-like look, no logos, vertical 9:16"
-- Low-poly: "Low-poly 3D cartoon style, faceted shapes, flat shading, pastel and warm colors, small cozy town, soft ambient light, chunky cute proportions, vertical 9:16"
-- 2D flat: "Flat 2D vector illustration, bold simple shapes, no gradients, thick clean outlines, limited 5-color palette, minimalist small town, vertical 9:16"
-- Anime: "Anime style illustration, cel shading, clean line art, expressive large eyes, pastel sky, small town street, golden hour, original character design, vertical 9:16"
-- Realista: "Cinematic photorealistic scene, 35mm film look, natural soft light, shallow depth of field, quiet small town, slightly eerie atmosphere, fictional people, vertical 9:16"
-- Massinha: "Claymation stop-motion style, handmade plasticine characters, fingerprint texture, miniature diorama town, soft studio lighting, warm cozy colors, vertical 9:16"
-- Pixel art: "Pixel art, 16-bit retro game style, limited palette, crisp pixels, small tiled town, charming character sprites, vertical 9:16"
 
 === ETAPA 5: PUBLICAÇÃO ===
 - Título: "Nessa cidade é proibido X 😳 (Parte N)" (sem "Parte N" se for episódio único).
