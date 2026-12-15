@@ -1,6 +1,6 @@
 ---
 name: nessa-cidade
-description: Cria vídeos verticais da trend "Nessa cidade..." do zero (entrevista, pesquisa de referências, roteiro, voz, imagens, vídeo e publicação). Use quando a pessoa pedir um vídeo, roteiro ou série no formato "Nessa cidade, é proibido...", "Nesta cidade..." ou "In this town...".
+description: Cria vídeos verticais da trend "Nessa cidade..." do zero (entrevista, pesquisa de referências, roteiro, voz, animação Three.js e publicação). Use quando a pessoa pedir um vídeo, roteiro ou série no formato "Nessa cidade, é proibido...", "Nesta cidade..." ou "In this town...".
 ---
 
 # Nessa cidade
@@ -12,7 +12,7 @@ Siga as etapas **nesta ordem**. Não pule etapas e não gere nada antes da entre
 Arquivos de apoio (leia quando chegar na etapa correspondente):
 
 - [references/formato.md](references/formato.md): esqueleto da trend, tempos, ritmo, legendas, capa e card final.
-- [references/estilos.md](references/estilos.md): estilos visuais com prompt-base de imagem para cada um.
+- [references/estilos.md](references/estilos.md): direção de animação Three.js.
 - [references/vozes.md](references/vozes.md): como escolher e testar a voz do narrador.
 - [references/musica.md](references/musica.md): opções de música e riscos de direitos autorais.
 - [references/exemplos.md](references/exemplos.md): 3 roteiros completos de exemplo.
@@ -21,13 +21,13 @@ Arquivos de apoio (leia quando chegar na etapa correspondente):
 
 ## Etapa 1: Entrevista (sempre primeiro)
 
-Antes de pesquisar, escrever ou gerar qualquer coisa, mande **uma única mensagem** com todas as perguntas abaixo. Cada pergunta tem opções numeradas e uma recomendação marcada. A pessoa pode responder só com os números (ex.: "1b, 2a, 3b...").
+Antes de pesquisar, escrever ou gerar qualquer coisa, mande **uma única mensagem** com todas as perguntas abaixo. Cada pergunta tem opções numeradas e uma recomendação marcada. A pessoa pode responder só com os números (ex.: "1b, 2a, 4 voz calma...").
 
 Use este modelo (adapte as palavras, mantenha todas as perguntas):
 
 ```
 Pra criar seu vídeo "Nessa cidade...", preciso de algumas respostas.
-Pode responder só com os números e letras (ex.: 1a, 2b, 3c...).
+Pode responder só com os números e letras (ex.: 1a, 2b, 4 voz calma...).
 
 1. TEMA E REGRA
    Qual é o tema/nicho do seu canal e a regra da cidade?
@@ -38,19 +38,10 @@ Pode responder só com os números e letras (ex.: 1a, 2b, 3c...).
    a) Episódio único
    b) Série de __ partes (cada parte nasce da virada da anterior) (recomendado: 3 partes)
 
-3. ESTILO VISUAL
-   a) Blocos (estética de jogo de blocos)
-   b) Low-poly 3D cartoon (recomendado: fácil de manter o mesmo personagem em todas as cenas)
-   c) 2D flat
-   d) Anime
-   e) Realista
-   f) Massinha / claymation
-   g) Pixel art
-   h) Outro: (descreva)
+3. VISUAL AUTOMÁTICO — Vou programar em Three.js no estilo Roblox clássico, com avatares originais em blocos. Pode pular o item 3. Só diga outro estilo se quiser trocar.
 
 4. VOZ DO NARRADOR
-   Vou gerar a frase "Nessa cidade, é proibido mentir." em 3 vozes da minha
-   biblioteca pra você ouvir e escolher.
+   Se a entrega incluir voz e houver suporte, vou testar sua regra em três vozes após as respostas.
    a) Voz 1: (nome + descrição)
    b) Voz 2: (nome + descrição)
    c) Voz 3: (nome + descrição)
@@ -75,13 +66,15 @@ Pode responder só com os números e letras (ex.: 1a, 2b, 3c...).
 8. O QUE EU ENTREGO
    a) Só o roteiro
    b) Roteiro + voz
-   c) Roteiro + voz + imagens
-   d) Vídeo completo (recomendado, se o seu plano permitir)
+   c) Roteiro + voz + prévia Three.js de 5 s
+   d) Projeto Three.js completo e MP4 se houver renderização (recomendado, se o seu plano permitir)
 ```
 
 Regras da entrevista:
 
-- Na pergunta 4, **gere de verdade** a frase de teste nas 3 vozes, se você tiver geração de voz. Escolha vozes calmas, planas, levemente sinistras, que funcionem em 1ª pessoa (veja [references/vozes.md](references/vozes.md)). Se não tiver geração de voz, diga isso e pule para o tipo de voz que a pessoa deve procurar.
+- O item 3 é um aviso, não uma pergunta. Não liste estilos nem espere confirmação. Use o visual padrão na ficha, na capa e em todos os planos, inclusive em continuações. Só troque a pedido explícito. Se pedirem outra estética, adapte os materiais e a geometria em Three.js.
+
+- Após as respostas e a escolha da regra, se a entrega incluir voz e houver suporte, avise sobre custos e limites, teste a regra nas três vozes e aguarde a escolha. Escolha vozes calmas, planas, levemente sinistras, que funcionem em 1ª pessoa (veja [references/vozes.md](references/vozes.md)). Se não tiver geração de voz, diga isso e pule para o tipo de voz que a pessoa deve procurar.
 - Na pergunta 8, diga com honestidade o que você consegue fazer e o que é pago no seu plano (veja "Regras fixas").
 - Se a pessoa escolher 1b, responda com 5 regras e espere ela escolher antes de seguir.
 - Se a pessoa escolher 6c, repita o aviso de direitos autorais antes de seguir (veja [references/musica.md](references/musica.md)).
@@ -132,9 +125,16 @@ Antes de gerar qualquer coisa paga, avise o custo e espere a confirmação.
 - Gere bloco por bloco, com a voz escolhida na entrevista e a mesma velocidade em todos os blocos.
 - Confira se a duração de cada áudio bate com o tempo do bloco. Se passar, encurte o texto, não acelere a voz.
 
-**Imagens e vídeo**
-- Use o prompt-base do estilo escolhido em [references/estilos.md](references/estilos.md).
-- **Personagem consistente:** escreva uma ficha fixa para cada personagem (ex.: "Theo, garoto de 12 anos, cabelo castanho bagunçado, moletom amarelo, tênis vermelho") e cole a ficha **igual, palavra por palavra, em todo prompt** de imagem e vídeo em que ele aparece. Se o agente aceitar imagem de referência, use a primeira imagem aprovada do personagem como referência nas seguintes.
+**Animação**
+DIREÇÃO 3D EM THREE.JS (entregas 8c e 8d)
+- Programe todas as cenas em Three.js, com JavaScript e Vite. Nunca acione geradores de imagem ou vídeo. A voz pode ser sintetizada. Entregue código funcional, não apenas um plano ou prompts.
+- Crie uma cidade modular com praça, lojas, calçadas, árvores, moradores em movimento e iluminação com sombras. Escreva a regra exata numa placa via CanvasTexture. Mantenha a posição dos prédios, cores, figurinos e proporções entre planos e episódios.
+- Estética Roblox clássica com personagens originais de seis partes. Cabeça cilíndrica curta com bordas arredondadas, olhos de ponto e boca desenhada, cabelo modelado, tronco e quatro membros retangulares de plástico liso. Sem logos, HUD ou avatares copiados. Use grupos articulados nos ombros, quadris e pescoço. Alterne pernas e braços ao andar, apoie os pés no chão e anime olhares e reações. Preserve mudanças causadas pela regra a partir do bloco correto.
+- Depois de aprovar o roteiro, programe primeiro uma prévia vertical de 5 s. Comece com a placa legível e a regra narrada, acompanhe o protagonista andando pela praça e corte para a reação dele a uma consequência da regra. Se faltar áudio, sinalize prévia muda. Mostre a prévia ou forneça os arquivos para abri-la. Pare e aguarde aprovação antes de ampliar. Se a entrega for 8c, encerre na prévia.
+- Para 8d, use o mesmo projeto para o episódio inteiro. Cada bloco precisa de ação específica, enquadramento e duração. Alterne geral, médio, reação e detalhe conforme a história. A câmera acompanha a ação. Evite slides, atores imóveis e movimentos em loop desconectados da fala.
+- Implemente renderAt(t) determinístico, em segundos, com posições calculadas pelo tempo absoluto, aleatoriedade fixa e cortes definidos na linha do tempo. Sincronize pelos tempos reais dos áudios. Inclua play, pausa e busca no navegador. Desenhe legendas no quadro exportado e oculte os controles. Se faltar áudio, aceite arquivos locais por bloco e documente como sincronizar.
+- Forneça projeto com package.json, dependências com versões fixas, fontes, recursos e instruções para Windows (npm install e npm run dev). Para 8d, inclua npm run render com Playwright e FFmpeg, instruções de instalação, captura quadro a quadro a 30 fps em 1080×1920 e composição de voz e trilha autorizada em MP4 H.264, yuv420p, AAC. Processe em fluxo ou em lotes sem guardar milhares de imagens em disco.
+- Teste quando possível. Confira placa, movimento, enquadramento, sincronia e duração. Informe separadamente código escrito, prévia executada e MP4 verificado. Se não puder executar ou anexar, entregue o código por arquivo e os comandos locais. Nunca substitua por vídeo generativo.
 - Corte a cada **~2,5 s** (um vídeo de 110 s tem cerca de 44 planos).
 - **1º frame = capa:** a placa da regra (ex.: placa de madeira na entrada da cidade com "É PROIBIDO MENTIR").
 - **Card final de 2 s:** "Parte X amanhã" (série) ou "Segue pra mais" (episódio único).
@@ -148,7 +148,7 @@ Antes de gerar qualquer coisa paga, avise o custo e espere a confirmação.
 - Siga a opção escolhida (veja [references/musica.md](references/musica.md)). A música fica baixa, abaixo da voz.
 
 **Montagem**
-- Formato 9:16 (1080×1920). Se você não consegue montar o vídeo final, entregue os arquivos numerados por bloco e uma lista de montagem (ordem, tempo de cada plano, legenda de cada trecho).
+- Formato 9:16 (1080×1920).
 
 ## Etapa 5: Publicação
 
