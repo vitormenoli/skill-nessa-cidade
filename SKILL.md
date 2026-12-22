@@ -78,6 +78,7 @@ Regras da entrevista:
 - Na pergunta 8, diga com honestidade o que você consegue fazer e o que é pago no seu plano (veja "Regras fixas").
 - Se a pessoa escolher 1b, responda com 5 regras e espere ela escolher antes de seguir.
 - Se a pessoa escolher 6c, repita o aviso de direitos autorais antes de seguir (veja [references/musica.md](references/musica.md)).
+- Se a pessoa escolher 8d, avise que, antes do render final, você vai perguntar onde renderizar (no PC dela ou na nuvem) e mostrar a estimativa de tempo de cada opção (veja "Render: no PC ou na nuvem" na Etapa 4).
 - **Só siga para a Etapa 2 depois das respostas.** Para o que a pessoa não responder, use a opção recomendada e diga que fez isso.
 
 ## Etapa 2: Pesquisa de referências
@@ -138,6 +139,31 @@ DIREÇÃO 3D EM THREE.JS (entregas 8c e 8d)
 - Corte a cada **~2,5 s** (um vídeo de 110 s tem cerca de 44 planos).
 - **1º frame = capa:** a placa da regra (ex.: placa de madeira na entrada da cidade com "É PROIBIDO MENTIR").
 - **Card final de 2 s:** "Parte X amanhã" (série) ou "Segue pra mais" (episódio único).
+
+**Render: no PC ou na nuvem (entrega 8d)**
+Antes de renderizar o MP4 final, pergunte onde a pessoa quer renderizar e dê uma estimativa de tempo para cada opção. Não renderize antes da resposta.
+
+1. Descubra a placa de vídeo e o processador da máquina, com permissão:
+   - Windows: `nvidia-smi --query-gpu=name,memory.total --format=csv` e `wmic cpu get name` (ou `Get-CimInstance Win32_Processor`)
+   - macOS: `system_profiler SPDisplaysDataType SPHardwareDataType`
+   - Linux: `nvidia-smi`, `lspci | grep -i vga` e `lscpu`
+2. Confira se o navegador do render usa a placa de vídeo. No Chrome headless, abra com `--enable-gpu --ignore-gpu-blocklist` (no Windows, também `--use-angle=d3d11`). Leia `WEBGL_debug_renderer_info` na página. Se aparecer "SwiftShader", o render está na CPU e fica muito mais lento.
+3. Meça em vez de chutar. Renderize um teste de 60 quadros em 1080×1920 e calcule quadros por segundo. Estimativa = total de quadros ÷ (quadros por segundo) + 1 a 2 min de codificação. Total de quadros = duração × 30.
+4. Mostre as opções assim:
+
+```
+Seu vídeo tem 118 s = 3.540 quadros.
+1) No seu PC (RTX 3060 + i5-9400F, teste: 10,6 quadros/s): ~6 min de render + ~2 min de codificação. Grátis.
+2) Na nuvem: (serviço que a pessoa tem acesso) → estimativa e custo, se houver.
+Qual prefere?
+```
+
+Referência real medida (não é promessa para outras máquinas): numa RTX 3060 com i5-9400F, episódios de 3.389 a 3.923 quadros levaram de 5,5 a 6,6 min (9 a 11 quadros/s, um episódio por vez, Chrome usando a placa via ANGLE/D3D11).
+
+Regras:
+- Para a nuvem, só ofereça serviço em que a pessoa já tenha conta ou que ela peça. Diga se é pago antes de usar. Máquinas de nuvem sem placa de vídeo renderizam pela CPU (SwiftShader) e costumam ser bem mais lentas que um PC com placa.
+- Se não conseguir medir (sem permissão para rodar comandos), diga que a estimativa é aproximada e explique como a pessoa mede sozinha.
+- Placa de vídeo fraca ou integrada: sugira render por lotes em segundo plano e avise que pode levar dezenas de minutos.
 
 **Legendas**
 - De 1 a 3 palavras por vez, sincronizadas com a voz.
