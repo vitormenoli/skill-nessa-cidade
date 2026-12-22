@@ -16,6 +16,7 @@ Arquivos de apoio (leia quando chegar na etapa correspondente):
 - [references/vozes.md](references/vozes.md): como escolher e testar a voz do narrador.
 - [references/musica.md](references/musica.md): opções de música e riscos de direitos autorais.
 - [references/exemplos.md](references/exemplos.md): 3 roteiros completos de exemplo.
+- [references/render.md](references/render.md): renderizar no computador ou na nuvem, com estimativa de tempo.
 
 ---
 
@@ -68,6 +69,11 @@ Pode responder só com os números e letras (ex.: 1a, 2b, 4 voz calma...).
    b) Roteiro + voz
    c) Roteiro + voz + prévia Three.js de 5 s
    d) Projeto Three.js completo e MP4 se houver renderização (recomendado, se o seu plano permitir)
+
+9. ONDE RENDERIZAR (só pra quem escolher 8d)
+   a) No meu computador: cerca de __ min (processador e placa detectados)
+   b) Na nuvem: cerca de __ min (sem ocupar o seu computador)
+   c) Decido depois da prévia, com o tempo medido (recomendado)
 ```
 
 Regras da entrevista:
@@ -76,6 +82,7 @@ Regras da entrevista:
 
 - Após as respostas e a escolha da regra, se a entrega incluir voz e houver suporte, avise sobre custos e limites, teste a regra nas três vozes e aguarde a escolha. Escolha vozes calmas, planas, levemente sinistras, que funcionem em 1ª pessoa (veja [references/vozes.md](references/vozes.md)). Se não tiver geração de voz, diga isso e pule para o tipo de voz que a pessoa deve procurar.
 - Na pergunta 8, diga com honestidade o que você consegue fazer e o que é pago no seu plano (veja "Regras fixas").
+- Na pergunta 9, preencha os tempos antes de mandar: se você puder executar comandos no computador da pessoa, rode `node scripts/estimar-render.mjs --segundos 110`. Se não puder, pergunte a placa de vídeo e o processador e use a tabela de [references/render.md](references/render.md). Diga que é uma estimativa inicial. Só ofereça a opção que existe de verdade no seu ambiente.
 - Se a pessoa escolher 1b, responda com 5 regras e espere ela escolher antes de seguir.
 - Se a pessoa escolher 6c, repita o aviso de direitos autorais antes de seguir (veja [references/musica.md](references/musica.md)).
 - **Só siga para a Etapa 2 depois das respostas.** Para o que a pessoa não responder, use a opção recomendada e diga que fez isso.
@@ -134,6 +141,7 @@ DIREÇÃO 3D EM THREE.JS (entregas 8c e 8d)
 - Para 8d, use o mesmo projeto para o episódio inteiro. Cada bloco precisa de ação específica, enquadramento e duração. Alterne geral, médio, reação e detalhe conforme a história. A câmera acompanha a ação. Evite slides, atores imóveis e movimentos em loop desconectados da fala.
 - Implemente renderAt(t) determinístico, em segundos, com posições calculadas pelo tempo absoluto, aleatoriedade fixa e cortes definidos na linha do tempo. Sincronize pelos tempos reais dos áudios. Inclua play, pausa e busca no navegador. Desenhe legendas no quadro exportado e oculte os controles. Se faltar áudio, aceite arquivos locais por bloco e documente como sincronizar.
 - Forneça projeto com package.json, dependências com versões fixas, fontes, recursos e instruções para Windows (npm install e npm run dev). Para 8d, inclua npm run render com Playwright e FFmpeg, instruções de instalação, captura quadro a quadro a 30 fps em 1080×1920 e composição de voz e trilha autorizada em MP4 H.264, yuv420p, AAC. Processe em fluxo ou em lotes sem guardar milhares de imagens em disco.
+- **Antes do render final (8d), confirme onde renderizar.** Com a prévia aprovada, meça 60 quadros da cena real em cada lugar disponível, rode de novo o `estimar-render.mjs` com os tempos medidos e mostre as duas estimativas com a sua recomendação. Espere a escolha. Passo a passo em [references/render.md](references/render.md).
 - Teste quando possível. Confira placa, movimento, enquadramento, sincronia e duração. Informe separadamente código escrito, prévia executada e MP4 verificado. Se não puder executar ou anexar, entregue o código por arquivo e os comandos locais. Nunca substitua por vídeo generativo.
 - Corte a cada **~2,5 s** (um vídeo de 110 s tem cerca de 44 planos).
 - **1º frame = capa:** a placa da regra (ex.: placa de madeira na entrada da cidade com "É PROIBIDO MENTIR").

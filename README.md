@@ -13,7 +13,7 @@ Feita principalmente para o **Muse (Meta AI)**, mas funciona com qualquer agente
 
 O agente segue 5 etapas, nesta ordem:
 
-1. **Entrevista.** Antes de qualquer coisa, faz todas as perguntas numa mensagem só, com opções numeradas e uma recomendação em cada: tema e regra, episódio ou série, visual Roblox clássico automático (opcional trocar), voz (com teste em 3 vozes), personagens, música, duração e plataforma, e o que entregar.
+1. **Entrevista.** Antes de qualquer coisa, faz todas as perguntas numa mensagem só, com opções numeradas e uma recomendação em cada: tema e regra, episódio ou série, visual Roblox clássico automático (opcional trocar), voz (com teste em 3 vozes), personagens, música, duração e plataforma, o que entregar e onde renderizar (no seu computador ou na nuvem, com estimativa de tempo pela sua placa de vídeo e processador).
 2. **Pesquisa de referências.** Busca 5 vídeos famosos da trend (com link, números e regra de cada) e mostra o padrão que se repete. Nunca copia roteiro.
 3. **Roteiro.** No esqueleto da trend: regra no segundo 0, dia a dia cômico, incidente, pistas, virada pela brecha da regra e fecho. Em blocos com tempo, NARRAÇÃO e TELA.
 4. **Geração.** Voz, cenas com o mesmo personagem em todas, cortes a cada ~2,5 s, legendas no padrão da trend, capa e card final. Só o que você pediu.
@@ -32,7 +32,10 @@ skill-nessa-cidade/
 │   ├── estilos.md        # direção de animação Three.js
 │   ├── vozes.md          # como escolher e testar a voz
 │   ├── musica.md         # opções de música e riscos de direitos autorais
+│   ├── render.md         # render no computador ou na nuvem, com estimativa
 │   └── exemplos.md       # 3 roteiros completos de exemplo
+├── scripts/
+│   └── estimar-render.mjs # detecta placa e processador e estima o tempo
 ├── README.md
 └── LICENSE
 ```
@@ -81,6 +84,16 @@ Baixe o repositório como ZIP (botão **Code > Download ZIP**), confira que o `S
 - **Agentes compatíveis com o padrão Agent Skills** (que leem um `SKILL.md` com frontmatter): copie a pasta para o diretório de skills do agente, com o nome `nessa-cidade`. Veja a documentação do seu agente para saber qual é o diretório.
 - **Agentes com "instruções personalizadas" ou "projetos"**: cole o conteúdo do [PROMPT_MUSE.md](PROMPT_MUSE.md) nas instruções.
 - **Qualquer outro chat**: use o [PROMPT_MUSE.md](PROMPT_MUSE.md) como no Muse.
+
+## Quanto tempo leva o render?
+
+A skill pergunta se você quer renderizar no seu computador ou na nuvem e estima os dois. Para ver a estimativa sozinho, com o Node 18 ou mais novo:
+
+```bash
+node scripts/estimar-render.mjs --segundos 110
+```
+
+O script só lê o nome da placa, do processador e a memória. Ele não instala nada e não envia dados. Detalhes em [references/render.md](references/render.md).
 
 ## Exemplo de uso
 
