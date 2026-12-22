@@ -32,7 +32,16 @@ Rodado no computador da pessoa, o script lê o processador, a memória e a placa
 
 São faixas largas de propósito: sombra, luz e quantidade de objetos pesam mais que a máquina. Apresente como estimativa inicial, nunca como promessa.
 
-Medida real, para referência: um episódio "Nessa cidade" de 128 s (3.842 quadros, com sombras), num servidor de 4 threads sem placa, levou 0,34 s por quadro com 1 janela e 0,43 s por quadro em cada uma de 4 janelas. Isso dá uns 22 min com 1 janela e 7 min com 4.
+Medidas reais de episódios "Nessa cidade" em 1080×1920, com sombras, só dos quadros:
+
+| Máquina | Episódio | Janelas | Segundos por quadro | Tempo |
+|---|---|---|---|---|
+| Core i5-9400F + GeForce RTX 3060 | 3.535 quadros | 1 | 0,09 | 5,5 min |
+| Core i5-9400F + GeForce RTX 3060 | 3.667 quadros | 1 | 0,11 | 6,6 min |
+| Servidor na nuvem, 4 threads, sem placa | 3.842 quadros | 1 | 0,34 | 22 min (calculado por amostra) |
+| Servidor na nuvem, 4 threads, sem placa | 3.842 quadros | 4 | 0,43 em cada | 7 min (calculado por amostra) |
+
+A montagem do MP4 vem depois e leva de 1 a 2 min.
 
 ## 2. Estimativa medida (depois da prévia aprovada)
 
@@ -53,7 +62,7 @@ b) Na nuvem: cerca de __ min, sem ocupar o seu computador
 Recomendo a __, porque __.
 ```
 
-Some uns 10% para a montagem do áudio e do MP4.
+Some de 1 a 2 min para a montagem do áudio e do MP4.
 
 ## Confira se o navegador usa a placa
 
