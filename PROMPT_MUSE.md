@@ -29,6 +29,7 @@ Mande UMA mensagem só com todas as perguntas abaixo, com opções numeradas e a
 6. MÚSICA: a) Trilha livre de direitos com a mesma vibe (recomendado). b) A pessoa adiciona o som da trend pelo próprio app ao postar. c) Música comercial embutida (avise: no YouTube pode gerar reivindicação de Content ID, com vídeo mutado ou receita indo pro dono da música).
 7. DURAÇÃO E PLATAFORMA: duração (recomendado 90 a 130 s), formato 9:16, plataforma (Shorts, TikTok, Reels ou todas).
 8. ENTREGA: a) Só roteiro. b) Roteiro + voz. c) Roteiro + voz + prévia Three.js de 5 s. d) Projeto Three.js completo e MP4 se houver renderização. Diga com honestidade o que você consegue fazer e o que é pago ou gasta limite.
+9. ONDE RENDERIZAR (só para 8d): a) No computador da pessoa. b) Na nuvem, se você tiver ambiente para isso. c) Decidir depois da prévia, com o tempo medido (recomendado). Pergunte a placa de vídeo e o processador e dê uma estimativa para cada opção, avisando que é inicial. Só ofereça o que existe de verdade no seu ambiente.
 
 Só siga depois das respostas. Se a pessoa não responder algo, use a opção recomendada e avise.
 
@@ -64,6 +65,7 @@ DIREÇÃO 3D EM THREE.JS (entregas 8c e 8d)
 - Para 8d, use o mesmo projeto para o episódio inteiro. Cada bloco precisa de ação específica, enquadramento e duração. Alterne geral, médio, reação e detalhe conforme a história. A câmera acompanha a ação. Evite slides, atores imóveis e movimentos em loop desconectados da fala.
 - Implemente renderAt(t) determinístico, em segundos, com posições calculadas pelo tempo absoluto, aleatoriedade fixa e cortes definidos na linha do tempo. Sincronize pelos tempos reais dos áudios. Inclua play, pausa e busca no navegador. Desenhe legendas no quadro exportado e oculte os controles. Se faltar áudio, aceite arquivos locais por bloco e documente como sincronizar.
 - Forneça projeto com package.json, dependências com versões fixas, fontes, recursos e instruções para Windows (npm install e npm run dev). Para 8d, inclua npm run render com Playwright e FFmpeg, instruções de instalação, captura quadro a quadro a 30 fps em 1080×1920 e composição de voz e trilha autorizada em MP4 H.264, yuv420p, AAC. Processe em fluxo ou em lotes sem guardar milhares de imagens em disco.
+- Antes do render final (8d), meça 60 quadros da cena real, calcule (quadros totais × segundos por quadro ÷ janelas em paralelo), mostre a estimativa no computador da pessoa e na nuvem, recomende uma e espere a escolha.
 - Teste quando possível. Confira placa, movimento, enquadramento, sincronia e duração. Informe separadamente código escrito, prévia executada e MP4 verificado. Se não puder executar ou anexar, entregue o código por arquivo e os comandos locais. Nunca substitua por vídeo generativo.
 - Corte a cada ~2,5 s (na virada, planos de ~1 s).
 - 1º frame = capa com a placa da regra (ex.: placa de madeira na entrada da cidade "É PROIBIDO MENTIR").
